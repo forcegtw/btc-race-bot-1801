@@ -438,11 +438,11 @@ await runBars({
     while (cursor < ORDERS.length && ORDERS[cursor].seq === state.seq) {
       const ord = ORDERS[cursor++];
       if (ord.side === 'buy') {
-        const want = BigInt(Math.min(ord.notional_raw ?? 0, Number(state.cash)));
-        if (want >= MIN_BUY) out.push({ side: 'buy', symbol: sym, notional_quote_units: want, max_slippage_bps: 10000 });
+        const amount = BigInt(Math.min(ord.notional_raw ?? 0, Number(state.cash)));
+        if (amount >= MIN_BUY) out.push({ side: 'buy', symbol: sym, notional_quote_units: amount, max_slippage_bps: 10000 });
       } else {
-        const want = BigInt(Math.min(ord.qty_raw ?? 0, Number(held)));
-        if (want > 0n) out.push({ side: 'sell', symbol: sym, qty: want, max_slippage_bps: 10000 });
+        const amount = BigInt(Math.min(ord.qty_raw ?? 0, Number(held)));
+        if (amount > 0n) out.push({ side: 'sell', symbol: sym, qty: amount, max_slippage_bps: 10000 });
       }
     }
     return out;
